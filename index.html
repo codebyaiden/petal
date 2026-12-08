@@ -2,42 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#090a0e">
+<meta name="theme-color" content="#09090e">
 <title>Petal</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="preload" href="rose-master.webp" as="image">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="letter.js" defer></script>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
-<main id="experience">
-<section id="hero" class="scene hero" aria-label="For Sammy">
-<div class="halo"></div>
+<main id="experience" data-state="hero">
+<section id="hero" class="scene hero shown interactive" aria-label="For Sammy">
 <h1 class="wordmark" aria-label="for sammy"><svg viewBox="0 0 352 126" aria-hidden="true" focusable="false"><defs><linearGradient id="titleInk" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#f3e7e1"/><stop offset="1" stop-color="#d5b2b5"/></linearGradient></defs><g stroke="url(#titleInk)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="5.5" transform="translate(113 0) rotate(-5 45 16)"><path d="M5 31 8 12Q11 1 22 5M1 15 21 15M33 11C21 13 24 31 33 31 45 30 45 11 33 11ZM51 31 54 12M54 19Q60 9 70 13"/></g><g stroke-width="22"><path d="M53 54C37 39 13 49 18 63 23 75 55 69 54 85 53 101 29 108 14 97"/><path d="M112 64C100 46 78 47 73 70 66 101 94 109 108 86L115 54 112 99"/><path d="M135 97 138 55C139 44 154 43 163 55 170 65 167 85 168 95L173 63C176 46 190 45 198 58 206 72 200 89 207 97"/><path d="M225 95 226 57C228 45 241 45 249 57 255 69 254 88 255 95L260 61C265 45 279 48 286 60 293 74 286 88 294 96"/><path d="M309 53C304 72 307 92 324 91 334 90 341 75 342 56M341 57C337 85 333 111 316 115"/></g></g></svg></h1>
-<div class="botanical" aria-hidden="true"><img id="rose-photo" src="rose.webp" alt="" width="528" height="888" fetchpriority="high" decoding="async"><span id="detaching-petal"></span></div>
+<img id="hero-photo" class="hero-photo" src="rose-master.webp" width="620" height="974" alt="" decoding="async" fetchpriority="high">
 <button id="start" class="pill">open it</button>
 </section>
-<section id="ocean" class="scene ocean" aria-hidden="true" inert>
-<div class="sky-fallback"></div><canvas id="sea" aria-hidden="true"></canvas>
-<div class="horizon-haze"></div>
-<svg class="ranger" viewBox="0 0 240 83" aria-hidden="true"><defs><linearGradient id="hull" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#b4b9b6"/><stop offset=".55" stop-color="#727d80"/><stop offset="1" stop-color="#263239"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#2d454e"/><stop offset="1" stop-color="#0d1a20"/></linearGradient></defs><path fill="#18282e" d="M18 51 49 43 81 26 145 14 190 27 222 49 203 64 59 68 24 59Z"/><path fill="url(#hull)" d="M10 48 53 38 83 19 140 12 185 24 211 38 232 49 210 55 170 53 137 65 64 61 28 56Z"/><path fill="#b3b9b5" d="M53 38 83 19 140 12 185 24 170 29 137 22 88 28 69 40Z"/><path fill="url(#glass)" d="M93 28 139 22 168 31 153 39 96 38 79 34Z"/><path fill="none" stroke="#809095" stroke-width="2" d="M123 25l-4 13m21-15 3 15"/><path fill="#56676b" d="M13 48 62 45 75 49 58 57 28 56Zm155-7 44-3 20 11-23 6-41-3Z"/><path stroke="#a3aead" stroke-width="1" opacity=".6" d="M56 45 78 35M178 31l29 14M78 53l69 3"/><path fill="#17272c" d="M66 60h17l-4 11H65Zm83-3h16l5 13h-17Z"/><path stroke="#576568" stroke-width="3" stroke-linecap="round" d="M61 72h25m66 0h25"/></svg>
-<div id="ripple" class="ripple"></div>
+<section id="letter" class="scene letter" aria-label="Envelope" aria-hidden="true" inert>
+<button id="envelope" class="envelope" aria-label="Open letter"><span class="back"></span><span class="insert"><img id="insert-image" alt="" hidden></span><span class="front-left"></span><span class="front-right"></span><span class="front-bottom"></span><span class="flap"></span><img id="wax-seal" class="seal" src="seal.webp" alt="" width="256" height="256"></button>
+<button id="open-letter" class="pill">open it</button>
 </section>
-<div id="petal" aria-hidden="true"><svg viewBox="0 0 100 118"><defs><linearGradient id="pcolor" x1=".15" y1="1" x2=".7" y2="0"><stop stop-color="#2d0b18"/><stop offset=".42" stop-color="#762b43"/><stop offset=".82" stop-color="#c46b80"/><stop offset="1" stop-color="#eb9aa7"/></linearGradient><linearGradient id="pedge" x2="1" y2=".8"><stop stop-color="#ffd0d4" stop-opacity=".4"/><stop offset="1" stop-color="#351021" stop-opacity=".2"/></linearGradient></defs><path fill="url(#pcolor)" stroke="url(#pedge)" stroke-width=".8" d="M48 112C25 97 4 76 7 43 9 14 36 4 49 15 62 1 87 8 92 30 101 59 70 93 48 112Z"/><path d="M48 108Q29 62 49 15M48 107Q67 73 78 31M48 107Q12 59 22 34" fill="none" stroke="#efb4bd" stroke-width=".65" opacity=".24"/></svg></div>
-<section id="letter" class="scene letter" aria-label="Letter" aria-hidden="true" inert>
-<div class="letter-light"></div>
-<button id="envelope" aria-label="Open letter" class="envelope">
-<span class="back"></span><span class="insert"></span><span class="front-left"></span><span class="front-right"></span><span class="front-bottom"></span><span class="flap"></span><span class="seal"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M29 48C17 39 10 25 16 17c5-7 11-5 14-1 5-7 14-5 17 1 6 10-7 23-18 31Z" fill="none" stroke="#e6a6ad" stroke-opacity=".68" stroke-width="1.2"/><path d="M29 46Q22 30 30 16" stroke="#e6a6ad" stroke-opacity=".48" fill="none"/></svg></span>
-</button>
-<button class="pill" id="open-letter">open it <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<canvas id="film" aria-hidden="true" hidden></canvas>
+<button id="skip" class="skip" hidden>skip</button>
+<section id="reading" class="scene reading" aria-label="Letter" aria-hidden="true" inert>
+<div class="paper"><img id="manuscript" alt="Handwritten letter" hidden><div id="blank-paper" class="blank-paper" aria-label="Manuscript not yet added"></div></div>
+<button id="transcript" class="pill small" hidden>read text</button><div id="letter-text" hidden></div>
+<button id="replay" class="icon-button" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 10a7.5 7.5 0 1 1 1.4 7M5 10V4m0 6h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </section>
-<section id="reading" class="scene reading" aria-label="Letter contents" aria-hidden="true" inert>
-<div class="paper" id="paper"><img id="manuscript" alt="Handwritten letter" hidden><div id="blank-paper" aria-label="Letter not added yet"></div></div>
-<button class="pill small" id="transcript" hidden>read text</button><div id="letter-text" hidden></div>
-<button id="replay" class="icon-button" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none"><path d="M5 10a7.5 7.5 0 1 1 1.4 7M5 10V4m0 6h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-</section>
-<button id="skip" class="skip" hidden>skip <span aria-hidden="true">→</span></button>
+<noscript><style>.hero .pill{display:none}.reading{visibility:visible;opacity:1;pointer-events:auto}</style></noscript>
 </main>
-<noscript><p class="noscript">Please enable JavaScript to open the letter.</p></noscript>
-</body></html>
+</body>
+</html>

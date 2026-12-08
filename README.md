@@ -1,12 +1,13 @@
 # Petal
 
-An experimental, lightweight interactive web experience. Vanilla HTML, CSS and JavaScript; no external requests, analytics or build dependencies.
+A small interactive visual experiment built with HTML, CSS and JavaScript. No external requests, tracking, frameworks or build step.
 
-## Preview
-Open `index.html` locally, or use a static HTTP server. The introductory sequence can be skipped and reduced motion is respected. The ocean uses WebGL with a CSS fallback.
+The 16-second sequence uses a single Canvas 2D timeline and a shared photographic rose master, cut into transparent base and petal layers. The sea uses a photograph with animated reprojection, a distant original stylized spacecraft silhouette and water effects. The envelope uses original raster material textures and a native CSS opening interaction.
 
-## Content
-The project is a visual prototype. No private message or manuscript is included. To add an approved image, place it in the project and set `image` in `letter.js`. An optional accessible transcription can be provided there. Anything committed to this public repository is publicly readable, even if hidden in the interface.
+This is a 2.5D composition, not a Blender render or prerendered film. Reduced-motion users and resource failures bypass the cinematic sequence. The letter can be added with an image and optional transcription in `letter.js`. Do not commit private content to a public repository; hidden UI and noindex are not access control.
 
-## Notes
-The ocean and spacecraft are stylized procedural illustrations, not film footage. The hero uses a locally hosted, color-graded photograph by [engin akyurt](https://unsplash.com/photos/red-rose-in-bloom-with-black-background-YXPE-wHpaH4), under the Unsplash License. Review the composition on actual mobile devices before sharing.
+Photo sources, used under the Unsplash License:
+- [Rena M Agst — Red Roses](https://unsplash.com/photos/a-single-red-rose-on-a-black-background-eDbh8OrcBz0), cropped, color graded, segmented and split into animation layers.
+- [engin akyurt — Overcast sky above a dark, calm ocean](https://unsplash.com/photos/overcast-sky-above-a-dark-calm-ocean-SED8CLAHX-Y), resized and composited.
+
+All runtime resources are hosted locally.
