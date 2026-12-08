@@ -1,0 +1,9 @@
+(()=>{"use strict";const root=document.getElementById("experience"),island=document.getElementById("music-island"),toggle=document.getElementById("music-toggle"),panel=document.getElementById("music-panel"),host=document.getElementById("spotify-host"),name=document.getElementById("music-title"),link=document.getElementById("music-link");if(!island)return;
+const albums=[{name:"Volume Alpha",id:"3Gt7rOjcZQoHCfnKl5AkK7"},{name:"Volume Beta",id:"7CYDRyFCKtAYJBSpfovLyX"}];let current=0,expanded=false,frame=null;
+const tabs=[...island.querySelectorAll("[data-album]")];
+function select(i){current=i;const a=albums[i];name.textContent="Minecraft · "+a.name;link.href="https://open.spotify.com/album/"+a.id;tabs.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));if(frame){frame.title="C418 – Minecraft "+a.name;frame.src="https://open.spotify.com/embed/album/"+a.id+"?utm_source=generator&theme=0";}}
+function make(){if(frame)return;frame=document.createElement("iframe");frame.title="C418 – Minecraft "+albums[current].name;frame.width="100%";frame.height="352";frame.allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";frame.setAttribute("allowfullscreen","");frame.setAttribute("loading","lazy");frame.referrerPolicy="strict-origin-when-cross-origin";frame.src="https://open.spotify.com/embed/album/"+albums[current].id+"?utm_source=generator&theme=0";host.append(frame);}
+function expand(value){expanded=value;island.classList.toggle("expanded",value);toggle.setAttribute("aria-expanded",String(value));panel.inert=!value;panel.setAttribute("aria-hidden",String(!value));if(value)make();}
+toggle.addEventListener("click",()=>expand(!expanded));tabs.forEach((b,i)=>b.addEventListener("click",()=>select(i)));
+new MutationObserver(()=>{if(root.dataset.state!=="reading"){expand(false);if(frame){frame.remove();frame=null;}}}).observe(root,{attributes:true,attributeFilter:["data-state"]});select(0);expand(false);
+})();
