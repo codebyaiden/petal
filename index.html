@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#09090e">
 <title>Petal</title>
 <link rel="preload" href="rose-master.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script src="letter.js" defer></script>
-<script src="app.js?v=4" defer></script>
-<script src="cat.js?v=4" defer></script>
-<script src="music.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
+<script src="cat.js?v=5" defer></script>
+<script src="music.js?v=5" defer></script>
 </head>
 <body>
 <main id="experience" data-state="hero">
@@ -30,13 +30,13 @@
 <div class="reading-top">
 <div id="music-island" class="music-island">
 <button id="music-toggle" class="music-toggle" aria-expanded="false" aria-controls="music-panel"><span class="music-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 6.5a7 7 0 0 1 4-1.2M16.5 17a7 7 0 0 1-4 1.4" stroke="currentColor" stroke-linecap="round"/></svg></span><span class="music-label"><span id="music-title">Minecraft · Volume Alpha</span><small>C418</small></span><svg class="music-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div id="music-panel" class="music-panel" inert aria-hidden="true"><div class="album-switch" aria-label="Select album"><button type="button" data-album="0" aria-pressed="true">Volume Alpha</button><button type="button" data-album="1" aria-pressed="false">Volume Beta</button></div><div id="spotify-host"></div><a id="music-link" href="https://open.spotify.com/album/3Gt7rOjcZQoHCfnKl5AkK7" target="_blank" rel="noopener noreferrer">Open in Spotify <span aria-hidden="true">↗</span></a></div>
+<div id="music-panel" class="music-panel" inert aria-hidden="true"><div class="album-switch" aria-label="Select album"><button type="button" data-album="0" aria-pressed="true">Volume Alpha</button><button type="button" data-album="1" aria-pressed="false">Volume Beta</button></div><div id="spotify-host" aria-busy="false"><span id="music-loading" role="status" hidden>loading music…</span></div><a id="music-link" href="https://open.spotify.com/album/3Gt7rOjcZQoHCfnKl5AkK7" target="_blank" rel="noopener noreferrer">Open in Spotify <span aria-hidden="true">↗</span></a></div>
 </div>
 </div>
 <div class="letter-desk"><div class="cat-perch"><button id="cat" class="cat" aria-label="Sleeping Minecraft-inspired cat"><canvas id="cat-canvas" width="560" height="280" aria-hidden="true"></canvas></button><button class="cat-next" id="cat-next" aria-label="Choose another cat"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7h12l-3-3m3 3-3 3M17 17H5l3 3m-3-3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="paper" id="letter-paper"><img id="manuscript" alt="Handwritten letter" hidden><div id="blank-paper" class="blank-paper" aria-label="Manuscript not yet added"></div></div></div>
 <button id="transcript" class="pill small" hidden>read text</button><div id="letter-text" hidden></div>
-<button id="replay" class="icon-button" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 10a7.5 7.5 0 1 1 1.4 7M5 10V4m0 6h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="replay" class="icon-button" aria-label="Replay the experience"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 10a7.5 7.5 0 1 1 1.4 7M5 10V4m0 6h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </section>
 <noscript><style>.hero .pill{display:none}</style></noscript>
 </main>

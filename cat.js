@@ -12,7 +12,7 @@ const lerp=(a,b,t)=>a+(b-a)*t, smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t
 function transform(v,center,yaw=0,pitch=0){let x=v[0]-center[0],y=v[1]-center[1],z=v[2]-center[2];let a=Math.cos(pitch),b=Math.sin(pitch),p=x*a-y*b,q=x*b+y*a;return [center[0]+p*Math.cos(yaw)-z*Math.sin(yaw),center[1]+q,center[2]+p*Math.sin(yaw)+z*Math.cos(yaw)]}
 function render(time){const dt=(time-awakeAt)/1000,wake=dt>=0&&dt<8;const rise=wake?smooth(dt/.5)*(1-smooth((dt-6.7)/1.1)):0;const t=reduced.matches?0:(time-origin)/1000;
 const breath=reduced.matches?0:Math.sin(t*2.0)*.075;const stretch=wake&&pose%3===2?Math.sin(Math.PI*smooth((dt-.45)/2.5))*1.6:0;const c=coats[coat],faces=[];
-const s=5.0;function project(v){const [x,y,z]=v;return [142+(x*.91-z*.61)*s,83+(-y*.93+x*.24+z*.40)*s]}
+const s=5.75;function project(v){const [x,y,z]=v;return [142+(x*.91-z*.61)*s,83+(-y*.93+x*.24+z*.40)*s]}
 function depth(vertices){return vertices.reduce((n,v)=>n+v[0]*.65+v[2]*.75+v[1]*.28,0)/vertices.length}function face(vertices,color,order=depth(vertices)){faces.push({v:vertices,c:color,depth:order})}
 function box(x,y,z,l,h,d,col,tx=null,patches=[]){const p=(a,b,c)=>tx?tx([a,b,c]):[a,b,c];const A=p(x,y,z),B=p(x+l,y,z),C=p(x+l,y,z+d),D=p(x,y,z+d),E=p(x,y+h,z),F=p(x+l,y+h,z),G=p(x+l,y+h,z+d),H=p(x,y+h,z+d);
 const top=[E,F,G,H],front=[B,C,G,F],sideFace=[D,C,G,H];face(top,shade(col,1.14));face(front,shade(col,.80));face(sideFace,shade(col,.94));
@@ -22,7 +22,7 @@ const bodyPatches=coat===0?[["top",1,0,4,3,c.patch],["top",4,3,5,3,c.other],["to
 box(-10,0,-3.1,5,1.7,2.3,c.dark);box(-9,0,1.7,5,1.8,2.4,c.base);
 box(3+stretch,0,-3.1,5.7,1.5,2.1,c.base);box(4+stretch,0,1.3,6,1.6,2.2,c.light);
 box(-10,1.2+breath,-3.5,15+stretch,4.8+breath,7,c.base,null,bodyPatches);
-const pivot=[5+stretch,2.3,0];const yaw=wake?Math.sin(dt*1.25)*.13*rise:0;const pitch=-.19*rise+.04*Math.sin(t*1.3)*rise;const headTx=v=>transform(v,pivot,yaw,pitch);
+const pivot=[5+stretch,2.3,0];const yaw=wake?(.29*Math.sin(dt*1.18)+.14)*rise:0;const pitch=-.29*rise+.06*Math.sin(t*1.3)*rise;const headTx=v=>transform(v,pivot,yaw,pitch);
 const headP=coat===0?[["top",0,0,3,3,c.patch],["top",3,3,3,3,c.other],["side",0,3,3,2,c.patch],["front",0,3,2.3,2,c.patch]]:coat===2?[["top",1,0,1,6,c.other],["top",4,0,1,6,c.other],["side",0,3,1.3,2,c.other]]:[["top",1,1,3,3,c.patch]];
 const blink=wake&&(Math.sin(dt*2.0)<-.93||rise<.18),open=wake&&!blink;
 for(const z of [.7,4.0]){headP.push(["front",z,2.95,1.55,open?1.00:.23,open?c.eyes:coat===1?"#cead5d":c.dark]);if(open)headP.push(["front",z+.5,3.02,.52,.88,"#151a20"])}
@@ -30,7 +30,7 @@ box(4.5+stretch,1.6+rise*.6,-3.15,6.2,5.5,6.3,c.base,headTx,headP);
 const hy=1.6+rise*.6;box(5+stretch,hy+5.3,-3.1,2.0,2.1,1.65,c.dark,headTx,[["front",.25,.3,1.1,1.1,c.nose]]);box(5+stretch,hy+5.3,1.45,2.0,2.1,1.65,c.base,headTx,[["front",.25,.3,1.1,1.1,c.nose]]);
 // cuboid muzzle on the forward face.
 box(10.55+stretch,hy+.8,-1.75,1.05,1.7,3.5,c.light,headTx,[["front",1.15,.85,1.2,.67,c.nose]]);
-const tailBase=[-10.3,2.0,-.3];const swing=(reduced.matches?0:Math.sin(t*1.55))* .22+rise*.32;let pos=tailBase;
+const tailBase=[-10.3,2.0,-.3];const swing=(reduced.matches?0:Math.sin(t*1.55))* .28+rise*.42;let pos=tailBase;
 for(let i=0;i<6;i++){const angle=.11+i*.17+swing*(i/5),length=2.05;const nx=pos[0]-length*Math.cos(angle),nz=pos[2]+length*Math.sin(angle),ny=pos[1]+Math.sin(i*.63+t*1.1)*.22+(rise*i*.17);const center=[(pos[0]+nx)/2,(pos[1]+ny)/2,(pos[2]+nz)/2];const tx=v=>transform(v,center,-angle,0);box(center[0]-1.1,center[1]-.65,center[2]-.65,2.2,1.3,1.3,i%2===0?c.dark:c.patch,tx);pos=[nx,ny,nz]}
 g.clearRect(0,0,el.width,el.height);g.save();g.scale(el.width/280,el.height/140);
 const grad=g.createRadialGradient(136,95,3,136,95,93);grad.addColorStop(0,"rgba(8,5,5,.37)");grad.addColorStop(1,"rgba(8,5,5,0)");g.save();g.translate(136,95);g.scale(1,.29);g.translate(-136,-95);g.fillStyle=grad;g.fillRect(35,0,202,190);g.restore();
@@ -39,6 +39,11 @@ g.restore();button.setAttribute("aria-label",coats[coat].name+(wake?", awake":",
 }
 function tick(t){if(!active)return;if(!document.hidden&&t-last>=41){last=t;render(t)}frame=requestAnimationFrame(tick)}
 function update(){const on=root.dataset.state==="reading"&&!document.hidden;if(on&&!active){active=true;render(performance.now());if(!reduced.matches)frame=requestAnimationFrame(tick)}else if(!on&&active){active=false;cancelAnimationFrame(frame)}}
-button.addEventListener("click",()=>{awakeAt=performance.now();pose++;render(reduced.matches?awakeAt+1500:awakeAt)});next.addEventListener("click",()=>{coat=(coat+1)%coats.length;awakeAt=-Infinity;render(performance.now())});
+button.addEventListener("click",()=>{awakeAt=performance.now();pose++;render(reduced.matches?awakeAt+1500:awakeAt)});let switching=false;next.addEventListener("click",async()=>{if(switching)return;switching=true;next.disabled=true;
+ if(!reduced.matches&&typeof el.animate==="function"){try{await el.animate([{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(3px)"}],{duration:140,fill:"forwards"}).finished}catch(e){}}
+ coat=(coat+1)%coats.length;awakeAt=-Infinity;render(performance.now());
+ if(!reduced.matches&&typeof el.animate==="function"){try{const a=el.animate([{opacity:0,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:240,fill:"forwards"});await a.finished;for(const old of el.getAnimations())old.cancel()}catch(e){}}
+ switching=false;next.disabled=false;
+});
 new MutationObserver(update).observe(root,{attributes:true,attributeFilter:["data-state"]});document.addEventListener("visibilitychange",update);update();render(performance.now());
 })();
