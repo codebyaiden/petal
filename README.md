@@ -1,5 +1,5 @@
 # 🌹
 
-what are you doing reading this? didn't you like what it took me to make?
+¿qué haces leyendo esto? vuelve a la página, que me tomó un buen rato hacerla. ♡
 
-[go back](https://codebyaiden.github.io/petal/)
+[petal](https://codebyaiden.github.io/petal/)
