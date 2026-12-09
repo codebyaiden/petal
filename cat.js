@@ -37,7 +37,7 @@ const grad=g.createRadialGradient(136,95,3,136,95,93);grad.addColorStop(0,"rgba(
 faces.sort((a,b)=>a.depth-b.depth);for(const f of faces){g.beginPath();f.v.forEach((v,i)=>{const p=project(v);i?g.lineTo(...p):g.moveTo(...p)});g.closePath();g.fillStyle=f.c;g.fill();}
 g.restore();const label=coats[coat].name+(wake?", awake":", sleeping");if(label!==lastLabel){lastLabel=label;button.setAttribute("aria-label",label)}
 }
-function tick(t){if(!active)return;if(!document.hidden&&t-last>=41){last=t;render(t)}frame=requestAnimationFrame(tick)}
+function tick(t){if(!active)return;if(!document.hidden&&t-last>=(Number.isFinite(awakeAt)&&t-awakeAt<8000?32:65)){last=t;render(t)}frame=requestAnimationFrame(tick)}
 function update(){const on=root.dataset.state==="reading"&&!document.hidden&&inView;if(on&&!active){active=true;render(performance.now());if(!reduced.matches)frame=requestAnimationFrame(tick)}else if(!on&&active){active=false;cancelAnimationFrame(frame)}}
 button.addEventListener("click",()=>{awakeAt=performance.now();pose++;render(reduced.matches?awakeAt+1500:awakeAt)});let switching=false;next.addEventListener("click",async()=>{if(switching)return;switching=true;next.disabled=true;
  if(!reduced.matches&&typeof el.animate==="function"){try{await el.animate([{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(3px)"}],{duration:140,fill:"forwards"}).finished}catch(e){}}

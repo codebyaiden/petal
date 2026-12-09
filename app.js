@@ -1,13 +1,13 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),root=$("experience"),canvas=$("film"),ctx=canvas.getContext("2d",{alpha:true}),hero=$("hero"),letter=$("letter"),reading=$("reading"),start=$("start"),skip=$("skip"),env=$("envelope"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
-const DUR=10.6,DETACH=2.75,TOUCH=4.85;let state="hero",raf=0,clock=0,prev=0,lastPaint=-1000,token=0,assets={},loaded=false,loadFailed=false,geometry=null,sealGeometry=null,frameBudget=1000/60,renderAverage=0,slowFrames=0;
+const DUR=10.6,DETACH=2.75,TOUCH=4.85;let state="hero",raf=0,clock=0,prev=0,lastPaint=-1000,token=0,assets={},loaded=false,loadFailed=false,geometry=null,sealGeometry=null,viewWidth=0,viewHeight=0,frameBudget=1000/60,renderAverage=0,slowFrames=0;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
 const ease=t=>{t=clamp(t);return t*t*(3-2*t)},phase=(t,a,b)=>ease((t-a)/(b-a));
 const images={master:"rose-master.webp",base:"rose-base.webp",petal:"rose-petal.webp",ocean:"ocean-v4.webp",wet:"rose-petal-wet.webp",seal:"seal-v4.webp"};
 function setState(next){state=next;root.dataset.state=next;for(const s of [hero,letter,reading]){const active=(next==="hero"&&s===hero)||((next==="envelope"||next==="opening"||next==="extract"||next==="unfolding")&&s===letter)||(next==="reading"&&s===reading);const visible=active||(next==="playing"&&s===hero)||(next==="playing"&&s===letter&&clock>=7.45);s.classList.toggle("shown",visible);s.classList.toggle("interactive",active);s.inert=!active;s.setAttribute("aria-hidden",String(!active))}}
 function preload(){return Promise.all(Object.entries(images).map(([k,src])=>new Promise(resolve=>{const im=new Image();im.onload=()=>{assets[k]=im;resolve(true)};im.onerror=()=>resolve(false);im.src=src}))).then(results=>{loaded=results.every(Boolean);loadFailed=!loaded;return loaded})}
 const ready=preload();
-function resize(){const w=root.clientWidth,h=root.clientHeight,r=Math.min(devicePixelRatio||1,1.5,1050/Math.max(w,h));if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);geometry=null;sealGeometry=null}return {w,h,r}}
+function resize(){const w=root.clientWidth,h=root.clientHeight,r=Math.min(devicePixelRatio||1,1.5,1050/Math.max(w,h));if(w!==viewWidth||h!==viewHeight){viewWidth=w;viewHeight=h;geometry=null;sealGeometry=null}if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);geometry=null;sealGeometry=null}return {w,h,r}}
 function imageRect(){if(geometry)return geometry;const a=$("hero-photo").getBoundingClientRect(),b=root.getBoundingClientRect();return geometry={x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}}
 function roseTransform(t,w,h,r){const u=phase(t,0,1.65),z=mix(1,2.18,u),fx=r.x+r.w*.755,fy=r.y+r.h*.344;return {z,dx:mix(fx,w*.53,u)-fx*z,dy:mix(fy,h*.465,u)-fy*z}}
 function rose(t,w,h,r){const c=roseTransform(t,w,h,r);const leave=phase(t,DETACH+.06,4.65);ctx.save();ctx.globalAlpha=1-leave;ctx.translate(c.dx-w*.14*leave,c.dy-h*.92*leave);ctx.scale(c.z,c.z);
@@ -105,7 +105,7 @@ function tick(now){
  if(clock>=DUR){finish();return}raf=requestAnimationFrame(tick)
 }
 async function play(){if(state!=="hero"||start.disabled)return;start.disabled=true;loading(true);const k=++token;
-if(reduced.matches||!ctx){finish();return}const ok=await Promise.race([ready,new Promise(resolve=>setTimeout(()=>resolve(false),2600))]);if(k!==token)return;if(!ok){finish();return}
+if(reduced.matches||!ctx){finish();return}const ok=loaded||await Promise.race([ready,new Promise(resolve=>setTimeout(()=>resolve(false),2600))]);if(k!==token)return;if(!ok){finish();return}
 loading(false);geometry=null;sealGeometry=null;frameBudget=1000/60;renderAverage=0;slowFrames=0;clock=0;prev=0;lastPaint=-1000;canvas.hidden=false;canvas.style.opacity="1";setState("playing");skip.hidden=false;try{paint(0)}catch(e){finish();return}if(!document.hidden)raf=requestAnimationFrame(tick)}
 async function openLetter(){
  if(state==="envelope"){setState("opening");env.classList.add("opened");env.disabled=true;const k=++token;await new Promise(resolve=>setTimeout(resolve,reduced.matches?0:1730));if(k!==token)return;$("envelope-hint").textContent="take the letter";env.setAttribute("aria-label","Take the letter");setState("extract");env.disabled=false;env.focus({preventScroll:true});return}
