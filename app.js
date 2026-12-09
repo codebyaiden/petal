@@ -52,8 +52,8 @@ function detached(t,w,h,r,v){
   x=waterX+Math.sin(age*.9)*w*.005;y=waterY+bob*2;z=.68*mix(1,.48,wide);angle=.40+.045*bob;flat=.28+.045*bob;
  }
  const closing=phase(t,9.05,10.35);
- x=mix(x,w*.5,closing);y=mix(y,h*.53,closing);z=mix(z,Math.min(w,h)/Math.max(1,r.w)*2.8,closing);angle=mix(angle,-.12,closing);flat=mix(flat,.72,closing);
- const opacity=1-phase(t,10.04,10.52);
+ x=mix(x,w*.5,closing);y=mix(y,h*.69,closing);z=mix(z,z*.88,closing);angle=mix(angle,.48,closing);flat=mix(flat,.28,closing);
+ const opacity=1-phase(t,9.6,10.52);
  function drawAt(px,py,zv,scaleY,rot,alpha){
   ctx.save();ctx.globalAlpha=alpha;ctx.translate(px,py);ctx.rotate(rot);ctx.scale(zv,zv*scaleY);
   const wet=phase(t,TOUCH-.06,TOUCH+.42);ctx.globalAlpha=alpha*(1-wet);ctx.drawImage(assets.petal,-r.w*.755,-r.h*.344,r.w,r.h);
@@ -108,7 +108,7 @@ async function openLetter(){
  }
  if(k!==token)return;setState("reading");reading.scrollTop=0;reading.focus?.({preventScroll:true});
 }
-function reset(){token++;cancelAnimationFrame(raf);canvas.hidden=true;skip.hidden=true;prepareEnvelope();start.disabled=false;clock=0;hero.style.visibility="";setState("hero");start.focus({preventScroll:true})}
+function reset(){const p=$("letter-text");p.hidden=true;$("transcript").textContent="read text";token++;cancelAnimationFrame(raf);canvas.hidden=true;skip.hidden=true;prepareEnvelope();start.disabled=false;clock=0;hero.style.visibility="";setState("hero");start.focus({preventScroll:true})}
 function initLetter(){const d=window.LETTER||{};if(d.image){const img=$("manuscript");img.onload=()=>{img.hidden=false;$("blank-paper").hidden=true;if(d.transcript)$("transcript").hidden=false};img.onerror=()=>{img.hidden=true;$("blank-paper").hidden=false;$("transcript").hidden=!d.transcript};img.alt=d.alt||"Handwritten letter";img.src=d.image;const ins=$("insert-image");ins.onload=()=>ins.hidden=false;ins.src=d.image}
 if(d.transcript){$("letter-text").textContent=d.transcript;$("transcript").hidden=!d.image;$("transcript").addEventListener("click",()=>{const p=$("letter-text");p.hidden=!p.hidden;$("transcript").textContent=p.hidden?"read text":"hide text";if(!p.hidden)p.scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"nearest"})})}}
 start.addEventListener("click",play);skip.addEventListener("click",finish);env.addEventListener("click",openLetter);$("replay").addEventListener("click",reset);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state==="playing")finish()});document.addEventListener("visibilitychange",()=>{prev=0});reduced.addEventListener?.("change",e=>{if(e.matches&&state==="playing")finish()});

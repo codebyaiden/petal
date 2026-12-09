@@ -182,3 +182,6 @@
 @keyframes room-arrive{0%,15%{opacity:0}100%{opacity:1}}
 @media(max-height:570px) and (orientation:landscape){.envelope{width:min(42vw,295px)}}
 @media(prefers-reduced-motion:reduce){#experience[data-state="unfolding"] .reading{animation:none}}
+
+.envelope .insert img{visibility:hidden}
+#experience[data-state="unfolding"] .envelope .insert img{visibility:hidden}
