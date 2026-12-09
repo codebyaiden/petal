@@ -16,31 +16,28 @@ ctx.drawImage(assets.base,r.x,r.y,r.w,r.h);
 if(t<DETACH){const u=clamp((t-1.65)/(DETACH-1.65)),strength=Math.sin(Math.PI*u),angle=strength*(.075+.022*Math.sin(u*19));const px=r.x+r.w*.615,py=r.y+r.h*.55;ctx.translate(px+r.w*.009*strength,py-r.h*.007*strength);ctx.rotate(angle);ctx.scale(1-.035*strength,1+.02*strength);ctx.translate(-px,-py);ctx.drawImage(assets.petal,r.x,r.y,r.w,r.h)}}
 ctx.restore()}
 function oceanView(t,w,h){
- const wide=phase(t,TOUCH+.16,7.5),horizon=mix(.08,.37,wide)*h;
+ const wide=phase(t,TOUCH+.16,7.35),horizon=mix(-.10,.37,wide)*h;
  return {wide,horizon};
 }
 function ocean(t,w,h,v){
- const im=assets.ocean,{wide,horizon}=v,sea=h-horizon;
- ctx.save();ctx.globalAlpha=phase(t,2.95,4.65);
- const sky=ctx.createLinearGradient(0,0,0,Math.max(1,horizon));sky.addColorStop(0,"#8292b1");sky.addColorStop(.53,"#b5a6ba");sky.addColorStop(1,"#f3c5b6");ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon+2);
- const sw=Math.min(im.width,im.height*.51*w/Math.max(1,horizon)),sx=(im.width-sw)/2;
- ctx.save();ctx.globalAlpha*=.24;ctx.drawImage(im,sx,0,sw,im.height*.51,0,0,w,horizon+1);ctx.restore();
- const water=ctx.createLinearGradient(0,horizon,0,h);water.addColorStop(0,"#d4afba");water.addColorStop(.23,"#9b9bb8");water.addColorStop(.59,"#6e92ae");water.addColorStop(1,"#456f88");ctx.fillStyle=water;ctx.fillRect(0,horizon,w,sea);
- const sunlight=ctx.createRadialGradient(w*.53,horizon,0,w*.53,horizon,Math.max(w,sea)*.87);sunlight.addColorStop(0,"rgba(255,226,195,.69)");sunlight.addColorStop(.42,"rgba(247,189,189,.21)");sunlight.addColorStop(1,"rgba(246,189,189,0)");ctx.fillStyle=sunlight;ctx.fillRect(0,0,w,h);
- ctx.save();ctx.globalAlpha*=.42;
- const step=Math.max(5,Math.ceil(sea/75)),sourceH=im.height*.46,sourceY=im.height*.54,sourceW=Math.min(im.width,im.height*.85*w/Math.max(1,sea)),sourceX=(im.width-sourceW)/2;
- for(let y=horizon;y<h;y+=step){
-  const p=clamp((y-horizon)/sea),sh=Math.min(step+1,h-y)/sea*sourceH,sy=sourceY+p*sourceH,drift=Math.sin(y*.053+t*1.15)*2.2*p;
-  ctx.drawImage(im,sourceX,Math.min(sy,im.height-sh),sourceW,sh,-5+drift,y,w+10,Math.min(step+1,h-y));
- }
- ctx.restore();
- ctx.save();ctx.lineCap="round";
- for(let i=0;i<34;i++){
-  const p=(i+1)/35,y=horizon+sea*p,spread=w*(.045+.32*p),offset=Math.sin(i*2.17+t*.34)*spread,x=w*.53+offset,len=(2+12*p)*(1+.55*Math.sin(i*1.71+t*.75));
-  ctx.globalAlpha=phase(t,3.3,4.8)*(.075+.12*Math.pow(Math.sin(i*1.13+t*.53),2))*(1-.55*p);
-  ctx.strokeStyle=i%3===0?"#fff1d9":"#f8d5d8";ctx.lineWidth=.7+p*.65;ctx.beginPath();ctx.moveTo(x-len/2,y);ctx.quadraticCurveTo(x,y-.55,x+len/2,y);ctx.stroke();
- }
- ctx.restore();
+ const im=assets.ocean,{horizon}=v,reveal=phase(t,2.95,4.65);
+ const scale=Math.max((w+12)/im.width,(h-horizon+8)/(im.height*.47),(horizon+8)/(im.height*.53));
+ const dw=im.width*scale,dh=im.height*scale,dx=(w-dw)/2+Math.sin(t*.48)*Math.min(3,Math.max(0,(dw-w)/2)),dy=horizon-dh*.53;
+ ctx.save();
+ ctx.globalAlpha=reveal;
+ ctx.drawImage(im,dx,dy,dw,dh);
+ ctx.globalCompositeOperation="screen";
+ const tone=ctx.createLinearGradient(0,0,0,h),edge=clamp(horizon/h);
+ tone.addColorStop(0,"rgba(157,128,160,.48)");
+ if(edge>.015)tone.addColorStop(edge,"rgba(231,172,151,.66)");
+ tone.addColorStop(Math.min(.94,edge+(1-edge)*.29),"rgba(150,127,156,.52)");
+ tone.addColorStop(1,"rgba(57,100,127,.62)");
+ ctx.fillStyle=tone;ctx.fillRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(w*.53,horizon,0,w*.53,horizon,Math.max(w,h)*.71);
+ glow.addColorStop(0,"rgba(255,207,170,.34)");
+ glow.addColorStop(.47,"rgba(231,169,167,.09)");
+ glow.addColorStop(1,"rgba(231,169,167,0)");
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
  ctx.restore();
 }
 function detached(t,w,h,r,v){
