@@ -6,7 +6,7 @@ let stoppedOnExit=false,current=0,expanded=false,api=null,script=null,controller
 const uri=()=> "spotify:album:"+albums[current].id;
 const muted=()=>root.dataset.audioMuted==="true";
 const inLetter=()=>["opening","extract","unfolding","reading"].includes(root.dataset.state);
-function setPlaying(value){playing=!!value;root.dataset.musicPlaying=String(playing);island.dataset.playing=String(playing);if(playing){requested=false;clearTimeout(playTimer)}status.textContent=muted()?"C418 · sound off":playing?"C418 · playing":(armed||stoppedOnExit)?"C418 · tap to play":"C418"}
+function setPlaying(value){playing=!!value;root.dataset.musicPlaying=String(playing);island.dataset.playing=String(playing);if(playing){requested=false;clearTimeout(playTimer)}const label=muted()?"C418 · sound off":playing?"C418 · playing":(armed||stoppedOnExit)?"C418 · tap to play":"C418";if(status.textContent!==label)status.textContent=label}
 function busy(value){loading.hidden=!value;host.setAttribute("aria-busy",String(value));if(value)loading.textContent="loading music…"}
 function visible(){busy(false);host.querySelector("iframe")?.classList.add("ready")}
 function attempt(){if(document.hidden||muted()||stoppedOnExit||!armed||!controller||!ready||playing||requested||!inLetter())return;try{requested=true;status.textContent="C418 · starting…";controller.play();clearTimeout(playTimer);playTimer=setTimeout(()=>{if(!playing){requested=false;setPlaying(false)}},3500)}catch{requested=false;setPlaying(false)}}
