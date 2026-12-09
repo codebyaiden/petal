@@ -151,13 +151,16 @@
 .blank-paper{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(18px,4vw,34px);padding:12% 11%;aspect-ratio:.77;background:radial-gradient(ellipse at 36% 22%,#faf2e4,#eee3d2 68%,#e4d5be);color:#352821}
 .blank-paper:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(paper-grain.webp);mix-blend-mode:multiply;opacity:.13}
 .letter-message{position:relative;margin:0;font-family:"Snell Roundhand","Bradley Hand","Segoe Print",Georgia,cursive;font-size:clamp(23px,6.1vw,36px);line-height:1.5;font-weight:400;letter-spacing:.005em}
-.signature-slot{width:57%;align-self:flex-end;aspect-ratio:1070/370;margin-top:1%;position:relative}
-.signature-slot img{width:100%;height:100%;object-fit:contain}
-.signature-slot img:not([src]){visibility:hidden}
 .flying-paper .blank-paper{width:100%;height:100%;aspect-ratio:auto}
 #experience[data-state="unfolding"] .reading .paper{visibility:hidden}
 .letter-desk .paper{border:0}
 .cat-perch{height:76px;margin-bottom:-5px;padding-right:10px}.cat{width:min(174px,52vw);height:87px}.cat-next{opacity:.55}
 .reading-top{height:54px;min-height:54px}.music-toggle{min-height:52px}
 @media(max-height:570px) and (orientation:landscape){.wordmark{top:24%;width:min(36vw,300px)}.hero-photo{top:6%;height:88svh;max-width:42vw}.hero .pill{top:67%}}
-@media(prefers-reduced-motion:reduce){.signature-slot img{animation:none!important}}
+
+#manuscript{width:100%;height:auto;display:block;aspect-ratio:1200/1334;background:#fff}
+.envelope .insert img{object-fit:cover;object-position:50% 0;background:#fff}
+.flying-paper img{background:#fff}
+.music-island[data-playing="true"] .music-disc svg{animation:disc-spin 12s linear infinite}
+@keyframes disc-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.music-island[data-playing="true"] .music-disc svg{animation:none}}

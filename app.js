@@ -93,9 +93,9 @@ async function openLetter(){
    {transform:"translate(0,0) rotate(0deg) scale(1)",clipPath:"inset(0 0 0 0)"}
   ],{duration:1450,easing:"cubic-bezier(.22,.76,.2,1)",fill:"forwards"}).finished}catch(e){}finally{fly.remove()}
  }
- if(k!==token)return;setState("reading");const sig=$("signature");if(sig&&!$("blank-paper").hidden)sig.src="signature.svg?v=6&take="+token;reading.scrollTop=0;reading.focus?.({preventScroll:true});
+ if(k!==token)return;setState("reading");reading.scrollTop=0;reading.focus?.({preventScroll:true});
 }
-function reset(){const sig=$("signature");if(sig)sig.removeAttribute("src");token++;cancelAnimationFrame(raf);canvas.hidden=true;skip.hidden=true;prepareEnvelope();start.disabled=false;clock=0;hero.style.visibility="";setState("hero");start.focus({preventScroll:true})}
+function reset(){token++;cancelAnimationFrame(raf);canvas.hidden=true;skip.hidden=true;prepareEnvelope();start.disabled=false;clock=0;hero.style.visibility="";setState("hero");start.focus({preventScroll:true})}
 function initLetter(){const d=window.LETTER||{};if(d.image){const img=$("manuscript");img.onload=()=>{img.hidden=false;$("blank-paper").hidden=true;if(d.transcript)$("transcript").hidden=false};img.onerror=()=>{img.hidden=true;$("blank-paper").hidden=false;$("transcript").hidden=true};img.alt=d.alt||"Handwritten letter";img.src=d.image;const ins=$("insert-image");ins.onload=()=>ins.hidden=false;ins.src=d.image}
 if(d.transcript){$("letter-text").textContent=d.transcript;$("transcript").hidden=!d.image;$("transcript").addEventListener("click",()=>{const p=$("letter-text");p.hidden=!p.hidden;$("transcript").textContent=p.hidden?"read text":"hide text";if(!p.hidden)p.scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"nearest"})})}}
 start.addEventListener("click",play);skip.addEventListener("click",finish);env.addEventListener("click",openLetter);$("replay").addEventListener("click",reset);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state==="playing")finish()});document.addEventListener("visibilitychange",()=>{prev=0});reduced.addEventListener?.("change",e=>{if(e.matches&&state==="playing")finish()});

@@ -1,16 +1,26 @@
-(()=>{"use strict";const root=document.getElementById("experience"),island=document.getElementById("music-island"),toggle=document.getElementById("music-toggle"),panel=document.getElementById("music-panel"),host=document.getElementById("spotify-host"),name=document.getElementById("music-title"),link=document.getElementById("music-link");if(!island)return;
-const albums=[{name:"Volume Alpha",id:"3Gt7rOjcZQoHCfnKl5AkK7"},{name:"Volume Beta",id:"7CYDRyFCKtAYJBSpfovLyX"}];let current=0,expanded=false,frame=null,loadVersion=0,loadingTimer=0;const loading=document.getElementById("music-loading");
-const tabs=[...island.querySelectorAll("[data-album]")];
-function loadAlbum(){
- if(!frame)return;const a=albums[current],version=++loadVersion;clearTimeout(loadingTimer);frame.classList.remove("ready");loading.hidden=false;loading.textContent="loading music…";host.setAttribute("aria-busy","true");
- frame.title="C418 – Minecraft "+a.name;
- frame.onload=()=>{if(version!==loadVersion)return;clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{if(version!==loadVersion||!frame)return;frame.classList.add("ready");loading.hidden=true;host.setAttribute("aria-busy","false")},450)};
- loadingTimer=setTimeout(()=>{if(version!==loadVersion)return;loading.textContent="Open in Spotify to listen";host.setAttribute("aria-busy","false")},12000);
- frame.src="https://open.spotify.com/embed/album/"+a.id+"?theme=0";
-}
-function select(i){if(i===current&&frame)return;current=i;const a=albums[i];name.textContent="Minecraft · "+a.name;link.href="https://open.spotify.com/album/"+a.id;tabs.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));if(frame)loadAlbum()}
-function make(){if(frame)return;frame=document.createElement("iframe");frame.width="100%";frame.height="352";frame.allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";frame.setAttribute("allowfullscreen","");frame.referrerPolicy="strict-origin-when-cross-origin";loadAlbum();host.append(frame);}
-function expand(value){expanded=value;island.classList.toggle("expanded",value);toggle.setAttribute("aria-expanded",String(value));panel.inert=!value;panel.setAttribute("aria-hidden",String(!value));if(value)make();}
-toggle.addEventListener("click",()=>expand(!expanded));document.addEventListener("pointerdown",e=>{if(expanded&&!island.contains(e.target))expand(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&expanded){expand(false);toggle.focus()}});tabs.forEach((b,i)=>b.addEventListener("click",()=>select(i)));
-new MutationObserver(()=>{if(root.dataset.state!=="reading"){expand(false);if(frame){loadVersion++;clearTimeout(loadingTimer);frame.remove();frame=null;loading.hidden=true;host.setAttribute("aria-busy","false");}}}).observe(root,{attributes:true,attributeFilter:["data-state"]});select(0);expand(false);
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),root=$("experience"),island=$("music-island"),toggle=$("music-toggle"),panel=$("music-panel"),host=$("spotify-host"),name=$("music-title"),link=$("music-link"),loading=$("music-loading"),status=$("music-status"),tabs=[...island.querySelectorAll("[data-album]")];
+const albums=[{name:"Volume Alpha",id:"3Gt7rOjcZQoHCfnKl5AkK7"},{name:"Volume Beta",id:"7CYDRyFCKtAYJBSpfovLyX"}];
+let current=0,expanded=false,api=null,script=null,controller=null,frame=null,mount=null,ready=false,armed=false,playing=false,requested=false,active=false,version=0,timeout=0,playTimer=0;
+const uri=()=> "spotify:album:"+albums[current].id;
+const inLetter=()=>["opening","extract","unfolding","reading"].includes(root.dataset.state);
+function setPlaying(value){playing=!!value;root.dataset.musicPlaying=String(playing);island.dataset.playing=String(playing);if(playing){requested=false;clearTimeout(playTimer)}status.textContent=playing?"C418 · playing":armed?"C418 · tap to play":"C418"}
+function busy(value){loading.hidden=!value;host.setAttribute("aria-busy",String(value));if(value)loading.textContent="loading music…"}
+function visible(){busy(false);host.querySelector("iframe")?.classList.add("ready")}
+function attempt(){if(!armed||!controller||!ready||playing||!inLetter())return;try{requested=true;status.textContent="C418 · starting…";controller.play();clearTimeout(playTimer);playTimer=setTimeout(()=>{if(!playing){requested=false;setPlaying(false)}},3500)}catch{requested=false;setPlaying(false)}}
+function cleanup(){version++;clearTimeout(timeout);clearTimeout(playTimer);const c=controller;controller=null;ready=false;requested=false;try{c?.destroy()}catch{}frame?.remove();frame=null;mount?.remove();mount=null;busy(false)}
+function fallback(){if(!active||frame)return;cleanup();const v=version;busy(true);frame=document.createElement("iframe");frame.title="C418 – Minecraft "+albums[current].name;frame.width="100%";frame.height="352";frame.allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";frame.setAttribute("allowfullscreen","");frame.referrerPolicy="strict-origin-when-cross-origin";frame.onload=()=>{if(v===version){clearTimeout(timeout);visible()}};frame.src="https://open.spotify.com/embed/album/"+albums[current].id+"?theme=0";host.append(frame);timeout=setTimeout(()=>{if(v===version){busy(false);host.querySelector("iframe")?.classList.add("ready")}},10000);setPlaying(false)}
+function makeController(){if(!active||!api||controller||mount||frame)return;const v=++version;busy(true);mount=document.createElement("div");host.append(mount);timeout=setTimeout(()=>{if(v===version&&!ready)fallback()},10000);try{api.createController(mount,{uri:uri(),width:Math.max(240,Math.min(400,root.clientWidth-52)),height:352},c=>{if(v!==version||!active){try{c.destroy()}catch{}return}controller=c;c.addListener("ready",()=>{if(v!==version)return;ready=true;clearTimeout(timeout);visible();attempt()});c.addListener("playback_started",()=>{if(v===version)setPlaying(true)});c.addListener("playback_update",e=>{if(v===version&&typeof e.data?.isPaused==="boolean"){if(!e.data.isPaused&&!e.data.isBuffering)setPlaying(true);else if(e.data.isPaused&&!requested)setPlaying(false)}})})}catch{fallback()}}
+window.onSpotifyIframeApiReady=a=>{api=a;if(active){clearTimeout(timeout);makeController()}};
+function prepare(){if(active)return;active=true;busy(true);if(api){makeController();return}if(!script){script=document.createElement("script");script.src="https://open.spotify.com/embed/iframe-api/v1";script.async=true;script.onerror=()=>{script?.remove();script=null;if(active)fallback()};document.head.append(script)}timeout=setTimeout(()=>{if(active&&!api)fallback()},10000)}
+function select(i){if(i===current)return;current=i;name.textContent="Minecraft · "+albums[i].name;link.href="https://open.spotify.com/album/"+albums[i].id;tabs.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));setPlaying(false);requested=false;if(controller){try{controller.loadEntity(uri());if(armed)attempt()}catch{fallback()}}else if(frame){cleanup();fallback()}}
+function expand(value){expanded=value;island.classList.toggle("expanded",value);toggle.setAttribute("aria-expanded",String(value));panel.inert=!value;panel.setAttribute("aria-hidden",String(!value));if(value){prepare();if(armed&&!playing&&!requested)attempt()}}
+$("start").addEventListener("click",prepare,{capture:true});
+$("envelope").addEventListener("click",()=>{const s=root.dataset.state;if(s!=="envelope"&&s!=="extract")return;prepare();armed=true;setPlaying(playing);if(controller&&ready&&!playing){try{requested=true;status.textContent="C418 · starting…";controller.play();clearTimeout(playTimer);playTimer=setTimeout(()=>{if(!playing){requested=false;setPlaying(false)}},3500)}catch{requested=false;setPlaying(false)}}},{capture:true});
+toggle.addEventListener("click",()=>expand(!expanded));tabs.forEach((b,i)=>b.addEventListener("click",()=>select(i)));
+document.addEventListener("pointerdown",e=>{if(expanded&&!island.contains(e.target))expand(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&expanded){expand(false);toggle.focus()}});
+new MutationObserver(()=>{if(root.dataset.state==="hero"&&active){active=false;armed=false;expand(false);cleanup();setPlaying(false)}else if(inLetter()&&armed&&ready&&!playing&&!requested)attempt()}).observe(root,{attributes:true,attributeFilter:["data-state"]});
+expand(false);setPlaying(false);
 })();
