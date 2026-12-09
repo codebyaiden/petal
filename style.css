@@ -211,3 +211,15 @@
 #experience[data-state="unfolding"] .reading{animation:room-arrive 1.1s ease both}
 @media(max-height:570px) and (orientation:landscape){.reading{background-size:auto,auto,150px auto,170px auto,auto}}
 @media(prefers-reduced-motion:reduce){.wordmark,#experience[data-state="unfolding"] .reading{animation:none!important}}
+
+#experience[data-loading="true"] #start{opacity:.8;background:#f4dce92a;cursor:wait}
+#experience[data-audio-muted="true"] #spotify-host,#experience[data-audio-muted="true"] .album-switch{display:none}
+#experience[data-audio-muted="true"] .music-disc{opacity:.55}
+#experience[data-audio-muted="true"] #music-link{display:none}
+.reading{padding-left:max(17px,env(safe-area-inset-left));padding-right:max(17px,env(safe-area-inset-right))}
+.letter{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.album-switch button{min-height:44px}
+#music-link{min-height:44px}
+#transcript{flex-shrink:0}
+#letter-text{scroll-margin-top:68px}
+@media(max-height:570px) and (orientation:landscape){.reading{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}}
