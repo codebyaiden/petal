@@ -41,7 +41,7 @@
 @media(min-width:700px) and (min-height:571px){.wordmark{width:310px}.hero-photo{height:min(53svh,490px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
-/* Final letter: a physical two-step reveal. */
+
 .letter{gap:22px;background:radial-gradient(ellipse at 50% 41%,#35232b 0%,#1b151c 42%,#09090e 83%)}
 .envelope{width:min(80vw,340px);transform:translateY(-10px);transition:transform .6s var(--ease);overflow:visible}
 .envelope:active{transform:translateY(-10px) scale(.985)}
@@ -66,7 +66,7 @@
 #experience[data-state="unfolding"] .reading-top,#experience[data-state="unfolding"] .cat-perch,#experience[data-state="unfolding"] .icon-button{opacity:0}
 .flying-paper{position:absolute;z-index:12;overflow:hidden;pointer-events:none;background:#eee5d6;box-shadow:0 12px 40px #0008;border-radius:3px;transform-origin:top left}
 .flying-paper img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-/* Warm reading room: keep the manuscript, not the widgets, as the focal point. */
+
 .reading{padding:max(16px,env(safe-area-inset-top)) 17px max(32px,env(safe-area-inset-bottom));gap:18px;background:radial-gradient(ellipse at 52% 13%,#533a31 0%,#30211f 28%,#181316 58%,#0c0b10 100%)}
 .reading-top{position:sticky;top:0;z-index:9;width:min(100%,430px);display:flex;justify-content:center;flex:none;transition:opacity .5s}
 .music-island{width:min(100%,248px);border-radius:28px;background:#09090bf5;border:1px solid #ffffff13;box-shadow:0 9px 30px #0007;overflow:hidden;transition:width .42s var(--ease),border-radius .42s var(--ease)}
@@ -98,7 +98,7 @@
 @media(max-height:570px) and (orientation:landscape){.envelope{width:min(40vw,295px)}.cat-perch{height:72px}.cat{width:146px;height:73px}.reading{padding:14px 20px 24px}}
 @media(prefers-reduced-motion:reduce){.envelope,.music-island,.music-panel,.flying-paper{transition:none!important;animation:none!important}}
 
-/* v5: state-specific visibility, physical extraction and unobtrusive music. */
+
 #experience:not([data-state="hero"]):not([data-state="playing"]) .hero{visibility:hidden!important;opacity:0!important;transition:none!important}
 #experience:not([data-state="hero"]) .hero:not(.shown) .wordmark,
 #experience:not([data-state="hero"]) .hero:not(.shown) .pill{animation:none!important;opacity:0!important}
@@ -139,3 +139,25 @@
 #replay{margin-top:5px;width:44px;height:44px;background:#ffffff09;border-color:#ffffff18}
 @media(max-height:570px) and (orientation:landscape){.cat-perch{height:77px}.cat{width:164px;height:82px}}
 @media(prefers-reduced-motion:reduce){.cat canvas{transition:none!important}#experience[data-state="reading"] .reading-top,#experience[data-state="reading"] .cat-perch{animation:none!important}}
+
+#experience{background:radial-gradient(ellipse at 51% 49%,#311820 0%,#1a1118 35%,#09090e 74%)}
+.wordmark{top:clamp(62px,14svh,145px);width:min(69vw,290px)}
+.hero-photo{top:29%;height:min(54svh,510px);max-width:88vw;object-fit:contain;filter:drop-shadow(0 15px 22px #05030670)}
+.hero .pill{top:88%;background:linear-gradient(145deg,#f4dce91a,#f4dce907);border-color:#eac2cb48}
+#experience[data-state="playing"] .hero-photo{filter:none}
+.sound{position:absolute;z-index:8;left:max(16px,env(safe-area-inset-left));bottom:max(15px,env(safe-area-inset-bottom));height:44px;width:44px;display:grid;place-items:center;border:1px solid #ffffff19;border-radius:50%;background:#0a0c11a8;color:#f0e4e7}
+.sound svg{width:21px;height:21px}.sound .sound-slash{display:none}.sound[aria-pressed=true] .sound-wave{display:none}.sound[aria-pressed=true] .sound-slash{display:block}
+.ambient-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:12px;min-height:44px;padding:0 12px;background:#1c1b20;color:#e7e2e1;font-size:12px}.ambient-toggle span:last-child{color:#b8a5ab}
+.blank-paper{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(18px,4vw,34px);padding:12% 11%;aspect-ratio:.77;background:radial-gradient(ellipse at 36% 22%,#faf2e4,#eee3d2 68%,#e4d5be);color:#352821}
+.blank-paper:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(paper-grain.webp);mix-blend-mode:multiply;opacity:.13}
+.letter-message{position:relative;margin:0;font-family:"Snell Roundhand","Bradley Hand","Segoe Print",Georgia,cursive;font-size:clamp(23px,6.1vw,36px);line-height:1.5;font-weight:400;letter-spacing:.005em}
+.signature-slot{width:57%;align-self:flex-end;aspect-ratio:1070/370;margin-top:1%;position:relative}
+.signature-slot img{width:100%;height:100%;object-fit:contain}
+.signature-slot img:not([src]){visibility:hidden}
+.flying-paper .blank-paper{width:100%;height:100%;aspect-ratio:auto}
+#experience[data-state="unfolding"] .reading .paper{visibility:hidden}
+.letter-desk .paper{border:0}
+.cat-perch{height:76px;margin-bottom:-5px;padding-right:10px}.cat{width:min(174px,52vw);height:87px}.cat-next{opacity:.55}
+.reading-top{height:54px;min-height:54px}.music-toggle{min-height:52px}
+@media(max-height:570px) and (orientation:landscape){.wordmark{top:24%;width:min(36vw,300px)}.hero-photo{top:6%;height:88svh;max-width:42vw}.hero .pill{top:67%}}
+@media(prefers-reduced-motion:reduce){.signature-slot img{animation:none!important}}
