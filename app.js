@@ -1,10 +1,10 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),root=$("experience"),canvas=$("film"),ctx=canvas.getContext("2d",{alpha:true}),hero=$("hero"),letter=$("letter"),reading=$("reading"),start=$("start"),skip=$("skip"),env=$("envelope"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
-const DUR=11.8,DETACH=2.75,TOUCH=5.05;let state="hero",raf=0,clock=0,prev=0,lastPaint=-1000,token=0,assets={},loaded=false,loadFailed=false;
+const DUR=10.6,DETACH=2.75,TOUCH=4.85;let state="hero",raf=0,clock=0,prev=0,lastPaint=-1000,token=0,assets={},loaded=false,loadFailed=false;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
 const ease=t=>{t=clamp(t);return t*t*(3-2*t)},phase=(t,a,b)=>ease((t-a)/(b-a));
-const images={master:"rose-master.webp",base:"rose-base.webp",petal:"rose-petal.webp",ocean:"ocean-v4.webp",ship:"ranger-v5.webp",wet:"rose-petal-wet.webp",seal:"seal-v4.webp"};
-function setState(next){state=next;root.dataset.state=next;for(const s of [hero,letter,reading]){const active=(next==="hero"&&s===hero)||((next==="envelope"||next==="opening"||next==="extract"||next==="unfolding")&&s===letter)||(next==="reading"&&s===reading);const visible=active||(next==="playing"&&s===hero)||(next==="playing"&&s===letter&&clock>=10.55);s.classList.toggle("shown",visible);s.classList.toggle("interactive",active);s.inert=!active;s.setAttribute("aria-hidden",String(!active))}}
+const images={master:"rose-master.webp",base:"rose-base.webp",petal:"rose-petal.webp",ocean:"ocean-v4.webp",wet:"rose-petal-wet.webp",seal:"seal-v4.webp"};
+function setState(next){state=next;root.dataset.state=next;for(const s of [hero,letter,reading]){const active=(next==="hero"&&s===hero)||((next==="envelope"||next==="opening"||next==="extract"||next==="unfolding")&&s===letter)||(next==="reading"&&s===reading);const visible=active||(next==="playing"&&s===hero)||(next==="playing"&&s===letter&&clock>=7.45);s.classList.toggle("shown",visible);s.classList.toggle("interactive",active);s.inert=!active;s.setAttribute("aria-hidden",String(!active))}}
 function preload(){return Promise.all(Object.entries(images).map(([k,src])=>new Promise(resolve=>{const im=new Image();im.onload=()=>{assets[k]=im;resolve(true)};im.onerror=()=>resolve(false);im.src=src}))).then(results=>{loaded=results.every(Boolean);loadFailed=!loaded;return loaded})}
 const ready=preload();
 function resize(){const w=root.clientWidth,h=root.clientHeight,r=Math.min(devicePixelRatio||1,1.5,1050/Math.max(w,h));if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r)}return {w,h,r}}
@@ -16,28 +16,32 @@ ctx.drawImage(assets.base,r.x,r.y,r.w,r.h);
 if(t<DETACH){const u=clamp((t-1.65)/(DETACH-1.65)),strength=Math.sin(Math.PI*u),angle=strength*(.075+.022*Math.sin(u*19));const px=r.x+r.w*.615,py=r.y+r.h*.55;ctx.translate(px+r.w*.009*strength,py-r.h*.007*strength);ctx.rotate(angle);ctx.scale(1-.035*strength,1+.02*strength);ctx.translate(-px,-py);ctx.drawImage(assets.petal,r.x,r.y,r.w,r.h)}}
 ctx.restore()}
 function oceanView(t,w,h){
- const wide=phase(t,TOUCH+.55,8.65),horizon=mix(-.22,.385,wide)*h,im=assets.ocean;
- const s=Math.max((w+28)/im.width,(h-horizon+15)/(im.height*.47),(horizon+10)/(im.height*.53));
- return {wide,horizon,s,dx:(w-im.width*s)/2,dy:horizon-im.height*.53*s};
+ const wide=phase(t,TOUCH+.16,7.5),horizon=mix(.08,.37,wide)*h;
+ return {wide,horizon};
 }
 function ocean(t,w,h,v){
- const im=assets.ocean,{wide,horizon,s,dx,dy}=v,dw=im.width*s,dh=im.height*s;
- ctx.save();ctx.globalAlpha=phase(t,3.1,4.9);ctx.drawImage(im,dx,dy,dw,dh);
- const step=Math.max(5,Math.ceil(h/88));
- for(let y=Math.max(0,Math.ceil(horizon));y<h;y+=step){
-  const d=clamp((y-horizon)/(h-horizon)),src=(y-dy)/s,sh=Math.min(step+1,h-y)/s;
-  if(src<0||src+sh>im.height)continue;
-  const shift=(Math.sin(y*.048+t*1.12)*1.65+Math.sin(y*.091-t*.8)*.65)*d,lift=Math.sin(y*.07+t*.95)*.6*d;
-  ctx.drawImage(im,0,clamp(src+lift,0,im.height-sh),im.width,sh,dx+shift,y,dw,Math.min(step+1,h-y));
+ const im=assets.ocean,{wide,horizon}=v,sea=h-horizon;
+ ctx.save();ctx.globalAlpha=phase(t,2.95,4.65);
+ const sky=ctx.createLinearGradient(0,0,0,Math.max(1,horizon));sky.addColorStop(0,"#8292b1");sky.addColorStop(.53,"#b5a6ba");sky.addColorStop(1,"#f3c5b6");ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon+2);
+ const sw=Math.min(im.width,im.height*.51*w/Math.max(1,horizon)),sx=(im.width-sw)/2;
+ ctx.save();ctx.globalAlpha*=.24;ctx.drawImage(im,sx,0,sw,im.height*.51,0,0,w,horizon+1);ctx.restore();
+ const water=ctx.createLinearGradient(0,horizon,0,h);water.addColorStop(0,"#d4afba");water.addColorStop(.23,"#9b9bb8");water.addColorStop(.59,"#6e92ae");water.addColorStop(1,"#456f88");ctx.fillStyle=water;ctx.fillRect(0,horizon,w,sea);
+ const sunlight=ctx.createRadialGradient(w*.53,horizon,0,w*.53,horizon,Math.max(w,sea)*.87);sunlight.addColorStop(0,"rgba(255,226,195,.69)");sunlight.addColorStop(.42,"rgba(247,189,189,.21)");sunlight.addColorStop(1,"rgba(246,189,189,0)");ctx.fillStyle=sunlight;ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.globalAlpha*=.42;
+ const step=Math.max(5,Math.ceil(sea/75)),sourceH=im.height*.46,sourceY=im.height*.54,sourceW=Math.min(im.width,im.height*.85*w/Math.max(1,sea)),sourceX=(im.width-sourceW)/2;
+ for(let y=horizon;y<h;y+=step){
+  const p=clamp((y-horizon)/sea),sh=Math.min(step+1,h-y)/sea*sourceH,sy=sourceY+p*sourceH,drift=Math.sin(y*.053+t*1.15)*2.2*p;
+  ctx.drawImage(im,sourceX,Math.min(sy,im.height-sh),sourceW,sh,-5+drift,y,w+10,Math.min(step+1,h-y));
  }
- if(wide>.12){
-  const f=phase(wide,.12,.7),sw=Math.min(w*.145,h*.095),sh=sw*assets.ship.height/assets.ship.width,sx=w*.69-sw/2,waterY=horizon+h*.078,sy=waterY-sh*.91;
-  ctx.save();ctx.globalAlpha=.17*f;ctx.fillStyle="#0b202c";ctx.beginPath();ctx.ellipse(sx+sw*.5,waterY+1,sw*.52,Math.max(1,sh*.14),0,0,Math.PI*2);ctx.fill();ctx.restore();
-  ctx.save();ctx.globalAlpha=.16*f;ctx.translate(sx,waterY+1);ctx.scale(1,-.38);ctx.drawImage(assets.ship,0,-sh,sw,sh);ctx.restore();
-  ctx.save();ctx.globalAlpha=.64*f;ctx.drawImage(assets.ship,sx,sy,sw,sh);ctx.restore();
+ ctx.restore();
+ ctx.save();ctx.lineCap="round";
+ for(let i=0;i<34;i++){
+  const p=(i+1)/35,y=horizon+sea*p,spread=w*(.045+.32*p),offset=Math.sin(i*2.17+t*.34)*spread,x=w*.53+offset,len=(2+12*p)*(1+.55*Math.sin(i*1.71+t*.75));
+  ctx.globalAlpha=phase(t,3.3,4.8)*(.075+.12*Math.pow(Math.sin(i*1.13+t*.53),2))*(1-.55*p);
+  ctx.strokeStyle=i%3===0?"#fff1d9":"#f8d5d8";ctx.lineWidth=.7+p*.65;ctx.beginPath();ctx.moveTo(x-len/2,y);ctx.quadraticCurveTo(x,y-.55,x+len/2,y);ctx.stroke();
  }
- const tone=ctx.createLinearGradient(0,0,0,h);tone.addColorStop(0,"rgba(16,23,31,.07)");tone.addColorStop(.44,"rgba(13,23,30,.04)");tone.addColorStop(1,"rgba(3,9,15,.36)");ctx.fillStyle=tone;ctx.fillRect(0,0,w,h);
- const vg=ctx.createRadialGradient(w*.5,h*.57,Math.min(w,h)*.14,w*.5,h*.5,Math.max(w,h)*.69);vg.addColorStop(0,"rgba(6,9,14,0)");vg.addColorStop(1,"rgba(6,9,14,.24)");ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);ctx.restore();
+ ctx.restore();
+ ctx.restore();
 }
 function detached(t,w,h,r,v){
  const c=roseTransform(DETACH,w,h,r),fx=(r.x+r.w*.755)*c.z+c.dx,fy=(r.y+r.h*.344)*c.z+c.dy,wide=v.wide,waterX=w*.5,waterY=mix(.68,.69,wide)*h;
@@ -51,9 +55,9 @@ function detached(t,w,h,r,v){
   const age=t-TOUCH,bob=Math.sin(age*2.4)*Math.exp(-age*.65);
   x=waterX+Math.sin(age*.9)*w*.005;y=waterY+bob*2;z=.68*mix(1,.48,wide);angle=.40+.045*bob;flat=.28+.045*bob;
  }
- const closing=phase(t,9.05,10.35);
- x=mix(x,w*.5,closing);y=mix(y,h*.69,closing);z=mix(z,z*.88,closing);angle=mix(angle,.48,closing);flat=mix(flat,.28,closing);
- const opacity=1-phase(t,9.6,10.52);
+ const closing=phase(t,7.05,8.55);
+ const sr=sealRect();x=mix(x,sr.x,closing);y=mix(y,sr.y,closing);z=mix(z,sr.size/Math.max(1,r.h*.48),closing);angle=mix(angle,-.18,closing);flat=mix(flat,.72,closing);
+ const opacity=1-phase(t,7.85,8.75);
  function drawAt(px,py,zv,scaleY,rot,alpha){
   ctx.save();ctx.globalAlpha=alpha;ctx.translate(px,py);ctx.rotate(rot);ctx.scale(zv,zv*scaleY);
   const wet=phase(t,TOUCH-.06,TOUCH+.42);ctx.globalAlpha=alpha*(1-wet);ctx.drawImage(assets.petal,-r.w*.755,-r.h*.344,r.w,r.h);
@@ -63,23 +67,31 @@ function detached(t,w,h,r,v){
   const age=t-TOUCH,fade=1-closing;
   ctx.save();ctx.globalAlpha=.22*fade;ctx.fillStyle="#10242c";ctx.beginPath();ctx.ellipse(x,y+2,Math.max(2,r.w*z*.17),Math.max(1,r.w*z*.035),0,0,Math.PI*2);ctx.fill();ctx.restore();
   drawAt(x,y+3,z,-flat*.58,angle,.13*fade);
-  if(age<3.4){ctx.save();for(let i=0;i<3;i++){const dt=age-i*.19;if(dt<0||dt>3.4)continue;const rr=(7+dt*31)*mix(1,.53,wide);ctx.globalAlpha=(1-dt/3.4)*.35*fade;ctx.strokeStyle="#c3d6dc";ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(x,y+2,Math.max(1,rr),Math.max(.6,rr*.23),0,0,Math.PI*2);ctx.stroke()}ctx.restore()}
+  if(age<3.4){ctx.save();for(let i=0;i<3;i++){const dt=age-i*.19;if(dt<0||dt>3.4)continue;const rr=(7+dt*31)*mix(1,.53,wide);ctx.globalAlpha=(1-dt/3.4)*.65*fade;ctx.strokeStyle="#f8e5db";ctx.lineWidth=1.05;ctx.beginPath();ctx.ellipse(x,y+2,Math.max(1,rr),Math.max(.6,rr*.23),0,0,Math.PI*2);ctx.stroke()}ctx.restore()}
  }
  drawAt(x,y,z,flat,angle,opacity);
 }
 function sealRect(){const a=$("wax-seal").getBoundingClientRect(),b=root.getBoundingClientRect();return{x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2,size:a.width}}
+function bridge(t,w,h){
+ const q=phase(t,7.25,10.45),sr=sealRect(),move=phase(t,7.05,8.55);
+ const x=mix(w*.5,sr.x,move),y=mix(h*.69,sr.y,move),radius=Math.max(w,h)*q*1.42;
+ letter.classList.add("shown");
+ if(t>7.25){
+  ctx.save();ctx.strokeStyle="#f7d7cc";ctx.lineWidth=1.1;ctx.globalAlpha=.58*(1-q);
+  for(let i=0;i<3;i++){const rr=Math.max(1,sr.size*.28+radius*.63+i*9);ctx.beginPath();ctx.ellipse(x,y,rr,Math.max(1,rr*mix(.27,1,q)),0,0,Math.PI*2);ctx.stroke()}ctx.restore();
+  ctx.save();ctx.globalCompositeOperation="destination-out";
+  const outer=Math.max(1,radius),inner=Math.max(0,outer*.67),g=ctx.createRadialGradient(x,y,inner,x,y,outer);
+  g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();
+ }
+ canvas.style.opacity=String(1-phase(t,9.95,DUR));
+}
 function paint(t){
  const {w,h,r:dpr}=resize();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const r=imageRect(),v=oceanView(t,w,h);
- if(t<10.55){
-  if(t>3.1)ocean(t,w,h,v);
-  if(t<4.65)rose(t,w,h,r);
-  if(t>=DETACH)detached(t,w,h,r,v);
-  const dark=phase(t,9.62,10.52);
-  if(dark>0){ctx.globalAlpha=dark;ctx.fillStyle="#09090e";ctx.fillRect(0,0,w,h);ctx.globalAlpha=1}
-  canvas.style.opacity="1";
- }else{
-  letter.classList.add("shown");ctx.fillStyle="#09090e";ctx.fillRect(0,0,w,h);canvas.style.opacity=String(1-phase(t,10.55,DUR));
- }
+ if(t>2.95)ocean(t,w,h,v);
+ if(t<4.65)rose(t,w,h,r);
+ if(t>=DETACH)detached(t,w,h,r,v);
+ if(t>=7.25)bridge(t,w,h);else canvas.style.opacity="1";
 }
 function prepareEnvelope(){env.classList.remove("opened");env.disabled=false;env.setAttribute("aria-label","Break the seal and open the envelope");$("envelope-hint").textContent="tap the seal"}
 function finish(){token++;cancelAnimationFrame(raf);canvas.hidden=true;canvas.style.opacity="1";skip.hidden=true;hero.classList.remove("shown");hero.style.visibility="hidden";prepareEnvelope();setState("envelope");env.focus({preventScroll:true})}
